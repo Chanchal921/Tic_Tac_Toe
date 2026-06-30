@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #548687 0%, #2a6a6b 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+    width: 100%;
+    max-width: 800px;
+    padding: 1rem;
+}
+
+h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.game {
+    position: relative;
+    height: 60vmin;
+    width: 60vmin;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    background: #548687;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5vmin;
+}
+
+.box {
+    height: 19.5vmin;
+    width: 19.5vmin;
+    border-radius: 0.5rem;
+    border: none;
+    font-size: 7vmin;
+    font-weight: bold;
+    color: #b0413e;
+    background: #d9d935;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.box:hover:not(:disabled) {
+    transform: scale(1.02);
+    background: #e6e641;
+}
+
+.box:disabled {
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    text-align: center;
+}
+
+#reset-btn, #new-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(145deg, #5c4287, #4a3470);
+    color: #fff;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    width: 80%;
+    max-width: 180px;
+    transition: transform 0.2s;
+}
+
+#reset-btn:hover, #new-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(145deg, #6a4e9b, #584087);
+}
+
+#msg {
+    color: #00f7ff;
+    font-size: 5vmin;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#turn {
+    color: #fff;
+    font-size: 4vmin;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#score {
+    color: #fff;
+    font-size: 3vmin;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.msg-container {
+    height: auto;
+    width: 100%;
+}
+
+.hide {
+    display: none;
+}
+
+.winning-line {
+    position: absolute;
+    stroke: #ff4d4d;
+    stroke-width: 4;
+    stroke-linecap: round;
+    animation: drawLine 0.5s ease-in-out;
+}
+
+@keyframes drawLine {
+    from {
+        stroke-dasharray: 0 1000;
+    }
+    to {
+        stroke-dasharray: 1000 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .game {
+        max-width: 90vw;
+        height: 90vw;
+    }
+    .box {
+        height: 29.5vw;
+        width: 29.5vw;
+        font-size: 10vw;
+    }
+    .row {
+        gap: 0.5vw;
+    }
+}

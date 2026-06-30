@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Tic-Tac-Toe</h1>
+        <div class="game-container">
+            <div class="game">
+                <div class="row">
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                </div>
+                <div class="row">
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                </div>
+                <div class="row">
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                    <button class="box" aria-label="Tic-Tac-Toe cell"></button>
+                </div>
+            </div>
+            <div class="info-panel">
+                <p id="turn">Turn: Player O</p>
+                <div id="score">Player O: 0 | Player X: 0</div>
+                <div class="msg-container hide">
+                    <p id="msg"></p>
+                </div>
+                <button id="new-btn">New Game</button>
+                <button id="reset-btn">Reset Game</button>
+            </div>
+            <audio id="clickOSound" preload="auto">
+                <source src="https://www.soundjay.com/buttons/click-02.mp3" type="audio/mpeg">
+                <source src="https://www.soundjay.com/buttons/beep-01a.mp3" type="audio/mpeg">
+            </audio>
+            <audio id="clickXSound" preload="auto">
+                <source src="https://www.soundjay.com/buttons/beep-03.mp3" type="audio/mpeg">
+                <source src="https://www.soundjay.com/buttons/beep-01a.mp3" type="audio/mpeg">
+            </audio>
+            <audio id="winSound" preload="auto">
+                <source src="https://www.soundjay.com/human/laugh-01.mp3" type="audio/mpeg">
+                <source src="https://www.soundjay.com/human/success-01.mp3" type="audio/mpeg">
+            </audio>
+            <audio id="drawSound" preload="auto">
+                <source src="https://www.soundjay.com/buttons/draw-01.mp3" type="audio/mpeg">
+                <source src="https://www.soundjay.com/buttons/beep-02.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
